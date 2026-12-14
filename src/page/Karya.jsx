@@ -1,7 +1,7 @@
 // HALAMAN (2) KARYA
 
 import { useState } from "react";
-import { Box } from "@mui/material";
+import { Box, Dialog } from "@mui/material";
 
 import { karyaGridSx } from "../style/sxStyles";
 
@@ -12,6 +12,7 @@ import ImageModal from "../components/ui/ImageModal";
 
 const Karya = () => {
   const [selectedIdx, setSelectedIdx] = useState(null);
+  const [selectedAbstract, setSelectedAbstract] = useState(null);
 
   return (
     <>
@@ -26,6 +27,8 @@ const Karya = () => {
             issuer={c.issuer}
             date={c.date}
             onClick={() => setSelectedIdx(i)}
+            infoText={c.abstract}
+            onInfoClick={() => setSelectedAbstract(c)}
           />
         ))}
       </Box>
@@ -40,6 +43,22 @@ const Karya = () => {
           date={certs[selectedIdx].date}
         />
       )}
+
+      <Dialog
+        open={selectedAbstract !== null}
+        onClose={() => setSelectedAbstract(null)}
+        maxWidth="sm"
+        fullWidth
+      >
+        <Box sx={{ p: { xs: 3, sm: 4 } }}>
+          <Box component="h2" sx={{ mt: 0, mb: 2, color: "primary.main" }}>
+            Abstrak
+          </Box>
+          <Box component="p" sx={{ m: 0, lineHeight: 1.7, whiteSpace: "pre-line" }}>
+            {selectedAbstract?.abstract}
+          </Box>
+        </Box>
+      </Dialog>
     </>
   );
 };
